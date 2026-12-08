@@ -1,0 +1,9 @@
+# ambiente Python
+.venv/
+__pycache__/
+
+# macOS
+.DS_Store
+
+# appunti personali (non vanno nella repository)
+appunti/
