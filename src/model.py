@@ -14,3 +14,13 @@ def build_objective(I):
         bqm.add_quadratic(i, j, I.rho * o_ij)
 
     return bqm
+
+def add_smoke_constraints(bqm, I, P):
+    """Per ogni modulo h: Σ x_i (i in S_h) = 1, come multa P·(Σ x_i − 1)²."""
+    for smoke_tests in I.smoke:
+        bqm.add_linear_equality_constraint(
+            [(i,1) for i in smoke_tests], # i termini a sinistra: 1·x_i per ogni smoke test
+            lagrange_multiplier = P, # la multa P
+            constant = -1, # il -1 dentro le parentesi
+        )
+    return bqm
