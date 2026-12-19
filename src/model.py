@@ -36,3 +36,13 @@ def add_coverage_constraints(bqm, I, P):
             ub = len(tests), # upper bound
         )
     return bqm
+
+def add_duration_constraint(bqm, I, P):
+    """Aggiunge una multa P se la durata totale dei test scelti superano la durata massima prevista"""
+    bqm.add_linear_inequality_constraint(
+        [(i,I.tau[i]) for i in range(I.n)], # durata totale: tau_i * x_i per ogni test
+        lagrange_multiplier = P, # multa P
+        label = "durata",
+        ub = I.T_max, # la durata massima è T_max
+    )
+    return bqm
