@@ -32,3 +32,7 @@ def check(I, scelti):
 
     ammissibile = len(violazioni) == 0
     return ammissibile, obiettivo, violazioni
+
+def test_scelti(sample, I):
+    """Da una risposta (QPU o SA) tiene solo i test scelti, ignorando le slack."""
+    return {i for i in range(I.n) if sample[i] == 1}
