@@ -46,3 +46,11 @@ def add_duration_constraint(bqm, I, P):
         ub = I.T_max, # la durata massima è T_max
     )
     return bqm
+
+def build_bqm(I, P_smoke, P_cov, P_dur):
+    """Costruisce il BQM completo: obiettivo + le tre multe."""
+    bqm = build_objective(I)
+    add_smoke_constraints(bqm, I, P_smoke)
+    add_coverage_constraints(bqm, I, P_cov)
+    add_duration_constraint(bqm, I, P_dur)
+    return bqm
