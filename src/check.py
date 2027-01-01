@@ -36,3 +36,20 @@ def check(I, scelti):
 def test_scelti(sample, I):
     """Da una risposta (QPU o SA) tiene solo i test scelti, ignorando le slack."""
     return {i for i in range(I.n) if sample[i] == 1}
+
+def riassunto(I, sampleset, ottimo):
+    """Conta su tutte le letture: quante valide, voto migliore, quante ottime.
+    Tiene conto delle risposte ripetute (num_occurrences) della QPU.
+    """
+    validi = 0
+    ottimi = 0
+    voti = []
+    for s, volte in zip(sampleset.samples(), sampleset.record.num_occurrences):
+        amm, obj, viol = check(I, test_scelti(s, I))
+        if amm:
+            validi += volte
+            voti.append(obj)
+            if obj == ottimo:
+                ottimi += volte
+    migliore = min(voti) if voti else None
+    return validi, migliore, ottimi
